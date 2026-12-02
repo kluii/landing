@@ -1,18 +1,21 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
 
-export default function HomePage() {
-  return (
-    <main className="shell">
-      <p className="eyebrow">Placeholder</p>
-      <h1>Klui</h1>
-      <p className="lede">
-        The marketing site is being rebuilt. Content will be edited in Payload, documentation
-        lives in <code>content/docs</code>.
-      </p>
-      <nav className="links">
-        <Link href="/docs">Read the docs</Link>
-        <Link href="/admin">Admin panel</Link>
-      </nav>
-    </main>
-  )
+import { getPage, getSiteSettings } from '@/lib/api'
+import { buildMetadata } from '@/lib/seo'
+import { CmsPage } from '@/components/site/cms-page'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([getPage('home'), getSiteSettings()])
+  return buildMetadata({
+    title: page?.seo?.title || page?.title || 'Klui',
+    description: page?.seo?.description || settings.tagline,
+    seo: page?.seo,
+    defaultSeo: settings.seo,
+    path: '/',
+  })
+}
+
+export default async function HomePage() {
+  const [page, settings] = await Promise.all([getPage('home'), getSiteSettings()])
+  return <CmsPage page={page} settings={settings} />
 }
