@@ -39,10 +39,10 @@ export function SiteHeader({ settings }: { settings: SiteSetting }) {
         </nav>
 
         <div className="header-actions">
-          <a className="pill pill-ghost header-cta" href={settings.cloudUrl}>
+          <SmartLink className="btn btn-primary header-cta" href={settings.cloudUrl}>
             {settings.cloudLabel}
             <ArrowUpRight />
-          </a>
+          </SmartLink>
           <button
             type="button"
             className="menu-toggle"
@@ -67,10 +67,10 @@ export function SiteHeader({ settings }: { settings: SiteSetting }) {
               {link.label}
             </SmartLink>
           ))}
-          <a className="pill pill-primary menu-cloud" href={settings.cloudUrl} onClick={close}>
+          <SmartLink className="btn btn-primary menu-cloud" href={settings.cloudUrl} onClick={close}>
             {settings.cloudLabel}
             <ArrowUpRight />
-          </a>
+          </SmartLink>
         </nav>
       </div>
     </header>

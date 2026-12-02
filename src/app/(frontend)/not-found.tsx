@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { ArrowUpRight, SmartLink } from '@/components/site/ui'
+
 export default function NotFound() {
   return (
     <main id="main" className="not-found wrap">
@@ -10,12 +12,13 @@ export default function NotFound() {
         them.
       </p>
       <div className="actions">
-        <Link href="/" className="pill pill-primary">
+        <Link href="/" className="btn btn-primary">
           Back to the homepage
         </Link>
-        <Link href="/docs" className="pill pill-ghost">
+        <SmartLink href="/docs" className="btn btn-secondary">
           Read the docs
-        </Link>
+          <ArrowUpRight />
+        </SmartLink>
       </div>
     </main>
   )

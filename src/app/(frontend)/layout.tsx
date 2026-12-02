@@ -18,10 +18,12 @@ const display = localFont({
 })
 
 const sans = localFont({
-  src: '../../../public/fonts/inter-latin.woff2',
-  variable: '--font-inter',
+  src: [
+    { path: '../../../public/fonts/instrument-sans-latin-ext.woff2', weight: '400 600' },
+    { path: '../../../public/fonts/instrument-sans-latin.woff2', weight: '400 600' },
+  ],
+  variable: '--font-instrument',
   display: 'swap',
-  weight: '400 600',
 })
 
 const mono = localFont({
@@ -34,11 +36,11 @@ const mono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Klui — the open-source, self-hosted kanban board',
+    default: 'Klui — Kanban boards for teams, cloud or self-hosted',
     template: '%s — Klui',
   },
   description:
-    'Klui is a fast, open-source kanban board you can self-host with Docker and Postgres. The board you know, on a server you own.',
+    'Organize projects, checklists, and team tasks in one shared kanban board. Start on Klui Cloud at app.klui.fr or self-host on your own server.',
   applicationName: 'Klui',
   icons: {
     icon: [{ url: '/icon.png', type: 'image/png' }],

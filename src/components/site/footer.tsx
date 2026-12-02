@@ -13,9 +13,9 @@ export function SiteFooter({ settings }: { settings: SiteSetting }) {
             <Wordmark />
           </SmartLink>
           <p>{settings.footer?.tagline || settings.tagline}</p>
-          <a className="footer-source" href={settings.githubUrl}>
+          <SmartLink className="footer-source" href={settings.githubUrl}>
             Source on GitHub
-          </a>
+          </SmartLink>
         </div>
 
         {columns.map((column) => (

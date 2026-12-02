@@ -61,189 +61,119 @@ const bullets = (items: string[]) => ({
 const homeLayout = [
   {
     blockType: 'hero',
-    eyebrow: 'Open source · AGPL-3.0',
-    heading: 'The kanban board you actually own.',
-    lead: 'Klui is a fast, self-hosted board for teams that would rather keep their work on their own server. The same drag, drop and ship as the tools you know, without the seat count.',
+    heading: 'A kanban board for everyday team work.',
+    lead: 'Organize projects into clear columns, assign cards to teammates, and keep checklists, files, and deadlines together on Klui Cloud.',
     actions: [
-      { label: 'Open Klui cloud', href: 'https://app.klui.dev', style: 'primary' },
+      { label: 'Open Klui Cloud', href: 'https://app.klui.fr', style: 'primary' },
       { label: 'Self-host Klui', href: '/selfhosted', style: 'ghost' },
     ],
-    command: 'docker run -p 3000:3000 ghcr.io/klui/klui:latest',
-    note: 'No credit card. No seat maths. Your board, your database.',
+    note: 'Start free in your browser at app.klui.fr',
     showcase: {
-      type: 'board',
-      caption: 'app.klui.dev / boards / roadmap',
-      columns: [
-        {
-          title: 'Backlog',
-          cards: [
-            { title: 'Import a Trello board', meta: 'Docs · 4 subtasks', tag: 'Tooling' },
-            { title: 'Audit the self-host guide', meta: 'Docs', tag: 'Docs' },
-            { title: 'Board templates', meta: 'Design', tag: 'Design' },
-          ],
-        },
-        {
-          title: 'In progress',
-          cards: [
-            { title: 'Realtime presence', meta: 'Core · 3 subtasks', tag: 'Core' },
-            { title: 'Postgres migration notes', meta: 'Infra', tag: 'Infra' },
-          ],
-        },
-        {
-          title: 'Review',
-          cards: [
-            { title: 'Keyboard palette', meta: 'Frontend · 2 subtasks', tag: 'Frontend' },
-            { title: 'OIDC sign-in', meta: 'Auth', tag: 'Auth' },
-          ],
-        },
-        {
-          title: 'Done',
-          cards: [
-            { title: 'Docker image', meta: 'Shipped 12 Nov', tag: 'Release' },
-            { title: 'REST and GraphQL', meta: 'Shipped 4 Nov', tag: 'API' },
-          ],
-        },
-      ],
+      type: 'screenshot',
     },
   },
   {
     blockType: 'featureSplit',
-    eyebrow: 'Keyboard first',
-    heading: 'Move cards without touching the mouse.',
-    body: 'Every board action has a key, every list has a search, and the command palette opens where your hands already are. Klui is built for people who live in a terminal and still want a board their team can read.',
+    heading: 'Bring your Trello boards in two minutes',
+    body: 'Keep the workflow your team already knows without rebuilding boards by hand. Export a board from Trello, upload it to Klui, and pick up right where you left off.',
     bullets: [
-      { text: 'Command palette for cards, boards and people' },
-      { text: 'Single-key move, label and assign' },
-      { text: 'A focus ring on every control, not just inputs' },
+      { text: 'Columns and cards keep their exact order' },
+      { text: 'Labels, due dates, and checklists stay on every card' },
+      { text: 'Invite teammates by link or email when the board is ready' },
     ],
-    action: { label: 'Read the docs', href: '/docs' },
+    action: { label: 'Open Klui Cloud', href: 'https://app.klui.fr' },
     visual: {
       type: 'list',
+      listHeadLeft: 'Included from Trello',
+      listHeadRight: 'Import',
       items: [
-        { label: 'Open command palette', meta: '⌘ K' },
-        { label: 'Move card to next column', meta: '⇧ →' },
-        { label: 'Assign to me', meta: 'A' },
-        { label: 'Add a label', meta: 'L' },
-        { label: 'Search every board', meta: '/' },
+        { label: 'Boards and columns', meta: 'Kept in order' },
+        { label: 'Cards and descriptions', meta: 'Imported' },
+        { label: 'Checklists and due dates', meta: 'Preserved' },
+        { label: 'Color labels and tags', meta: 'Mapped' },
+        { label: 'Board access and roles', meta: 'Per board' },
       ],
     },
     reverse: false,
   },
   {
-    blockType: 'featureSplit',
-    eyebrow: 'Self-hosted by default',
-    heading: 'One container. One Postgres. Your rules.',
-    body: 'Klui is a normal web application. Point it at a database, give it a secret, and put it behind the proxy you already run. There is no control plane to phone home to and no per-seat switch to negotiate.',
-    bullets: [
-      { text: 'Postgres 15 or newer, nothing else required' },
-      { text: 'Attachments on local disk or S3-compatible storage' },
-      { text: 'Migrations applied on boot' },
-    ],
-    action: { label: 'Self-hosting guide', href: '/selfhosted' },
-    visual: {
-      type: 'terminal',
-      terminalLabel: 'bash',
-      terminalCode:
-        'git clone https://github.com/klui/klui.git\ncd klui\ncp .env.example .env\n# set DATABASE_URL and PAYLOAD_SECRET\ndocker compose up -d',
-    },
-    reverse: true,
-  },
-  {
     blockType: 'featureGrid',
-    eyebrow: 'The board',
-    heading: 'What you expect from a kanban tool. Nothing you do not.',
-    lead: 'Klui keeps the familiar shape of a board and spends its complexity on the parts you cannot see: sync, permissions and a database you control.',
+    heading: 'Everything your team needs on the board',
+    lead: 'Klui keeps the interface clear so anyone on the team can open a board, update a card, and find what matters in seconds.',
     items: [
       {
         icon: 'board',
         title: 'Boards and columns',
-        body: 'Drag cards between lists, reorder in place, and keep swimlanes for the work that needs them.',
+        body: 'Drag cards between lists, reorder priorities in place, and organize work by project or team.',
       },
       {
         icon: 'card',
-        title: 'Cards that hold context',
-        body: 'Checklists, labels, assignees, due dates, attachments and comments live on the card.',
+        title: 'Cards with context',
+        body: 'Keep descriptions, checklists, file attachments, due dates, and comments together on each task.',
       },
       {
         icon: 'bolt',
-        title: 'Realtime, one server',
-        body: 'Presence and card moves sync through the app you already run. No extra service to babysit.',
+        title: 'Live team updates',
+        body: 'See card moves and comments appear as teammates work, without refreshing the page.',
       },
       {
         icon: 'lock',
-        title: 'Roles you can reason about',
-        body: 'Owner, admin, member and viewer, set per board. No hidden enterprise tier for permissions.',
-      },
-      {
-        icon: 'search',
-        title: 'Search that finds the card',
-        body: 'Full-text search across boards, cards, comments and attachments from one field.',
-      },
-      {
-        icon: 'api',
-        title: 'An API for the rest',
-        body: 'REST and GraphQL on every resource. Script the boring parts and integrate the rest.',
+        title: 'Clear board permissions',
+        body: 'Control who can view, comment, or edit each board, or share a read-only link with guests.',
       },
     ],
   },
   {
     blockType: 'faq',
-    eyebrow: 'Questions',
-    heading: 'The short answers.',
-    lead: 'Everything else lives in the documentation.',
+    heading: 'Common questions',
+    lead: 'Answers about Klui Cloud, importing boards, and team access.',
     items: [
       {
-        question: 'Is Klui really open source?',
+        question: 'How do I start using Klui Cloud?',
         answer:
-          'Yes. The application, the admin panel and the database schema are AGPL-3.0. You can read every line, fork it, or run it unchanged for as long as you like.',
+          'Open app.klui.fr, create an account, and start your first board in your browser. Nothing needs to be installed on your computer.',
       },
       {
-        question: 'Can I import from Trello?',
+        question: 'Can I import my boards from Trello?',
         answer:
-          'Klui imports Trello board exports as JSON and accepts a CSV of cards. Columns, labels and checklists come across. Attachments need to be uploaded again.',
+          'Yes. Export any Trello board as JSON and import it into Klui. Your columns, cards, checklists, labels, and due dates come across together.',
       },
       {
-        question: 'What does the cloud version include?',
+        question: 'Who can see the boards I create?',
         answer:
-          'The same build, with managed Postgres, backups and upgrades. Self-hosting stays free. Move between the two whenever you want; the data model is identical.',
+          'Boards stay private to the people you invite by default. You can assign owner, editor, or viewer roles per board, or create a view-only link for clients.',
       },
       {
-        question: 'Do I need to know Docker?',
+        question: 'Can our team move to a self-hosted server later?',
         answer:
-          'For the compose path, yes, enough to edit a .env file. If you would rather not, the documentation also covers a plain Node deployment behind a reverse proxy.',
-      },
-      {
-        question: 'Where does my data live?',
-        answer:
-          'In your Postgres database and your attachment storage. Klui has no hosted telemetry and no external service in the request path.',
+          'Yes. Klui is open source and uses the same data format on Klui Cloud and self-hosted installations, so you can export your boards and move whenever you choose.',
       },
     ],
   },
   {
     blockType: 'cta',
-    eyebrow: 'Start',
-    heading: 'Put your board back on your own server.',
-    body: 'Start on the cloud in a minute. Move to self-hosted when you are ready. Same board, same data model, no migration project.',
+    heading: 'Start your next board on Klui Cloud',
+    body: 'Create a workspace at app.klui.fr in under a minute, or read about our self-hosted edition if your team runs its own servers.',
     actions: [
-      { label: 'Open Klui cloud', href: 'https://app.klui.dev', style: 'primary' },
-      { label: 'Read the docs', href: '/docs', style: 'ghost' },
+      { label: 'Open Klui Cloud', href: 'https://app.klui.fr', style: 'primary' },
+      { label: 'Self-hosting guide', href: '/selfhosted', style: 'ghost' },
     ],
-    note: 'AGPL-3.0 · Postgres · Node 24',
+    note: 'klui.fr · Hosted at app.klui.fr',
   },
 ]
 
 const selfHostedLayout = [
   {
     blockType: 'hero',
-    eyebrow: 'Self-hosted · Open source',
-    heading: 'Your board. Your server. Your database.',
-    lead: 'Klui ships as one Next.js application and one Postgres database. Run it on a VPS, a home lab or the cluster you already pay for. No per-seat bill and no vendor between you and your work.',
+    eyebrow: 'Self-hosted · AGPL-3.0',
+    heading: 'Self-host Klui on your own server.',
+    lead: 'Deploy Klui as one Next.js application and one PostgreSQL database. Run it on a VPS, a home server, or your own cluster with full parity with Klui Cloud.',
     actions: [
       { label: 'Read the install guide', href: '/docs', style: 'primary' },
       { label: 'View source', href: 'https://github.com/klui/klui', style: 'ghost' },
     ],
     command: 'git clone https://github.com/klui/klui.git && cd klui',
-    note: 'AGPL-3.0 · Postgres 15+ · Node 24',
+    note: 'AGPL-3.0 · PostgreSQL 15+ · Node 24',
     showcase: {
       type: 'terminal',
       caption: 'docker compose up',
@@ -254,22 +184,24 @@ const selfHostedLayout = [
   },
   {
     blockType: 'featureSplit',
-    eyebrow: 'The stack',
-    heading: 'A normal web app, with nothing hidden.',
-    body: 'Klui is a Next.js application with a Payload admin panel, a Postgres schema and object storage for attachments. If your team can run a web app, it can run Klui. There is no proprietary runtime and no agent to install on every machine.',
+    eyebrow: 'Architecture',
+    heading: 'One application and one database',
+    body: 'Klui runs as a standard Next.js server backed by PostgreSQL and optional object storage for attachments. Put it behind Caddy, Nginx, or Traefik using the rules you already maintain.',
     bullets: [
-      { text: 'Postgres 15 or newer for every board, card and comment' },
-      { text: 'Local disk or any S3-compatible bucket for files' },
-      { text: 'TLS, SSO and rate limits at the proxy you already trust' },
+      { text: 'PostgreSQL 15 or newer for every board, card, and comment' },
+      { text: 'Local disk or any S3-compatible bucket for uploaded files' },
+      { text: 'TLS, SSO, and rate limits handled at your reverse proxy' },
     ],
-    action: { label: 'Read the architecture notes', href: '/docs' },
+    action: { label: 'Read the documentation', href: '/docs' },
     visual: {
       type: 'list',
+      listHeadLeft: 'Component',
+      listHeadRight: 'Requirement',
       items: [
         { label: 'Runtime', meta: 'Node 24 + Next.js' },
-        { label: 'Database', meta: 'Postgres 15+' },
-        { label: 'Files', meta: 'Disk or S3' },
-        { label: 'Sign-in', meta: 'Email + OIDC' },
+        { label: 'Database', meta: 'PostgreSQL 15+' },
+        { label: 'Attachments', meta: 'Disk or S3' },
+        { label: 'Authentication', meta: 'Email + OIDC' },
         { label: 'Upgrades', meta: 'Pull, build, migrate' },
       ],
     },
@@ -279,7 +211,7 @@ const selfHostedLayout = [
     blockType: 'steps',
     eyebrow: 'Install',
     heading: 'From clone to board in three steps.',
-    lead: 'The compose file builds the app, applies migrations and serves the board on port 3000.',
+    lead: 'The compose file builds the app, applies migrations, and serves the board on port 3000.',
     items: [
       {
         title: 'Pull the stack',
@@ -288,100 +220,77 @@ const selfHostedLayout = [
       },
       {
         title: 'Set two secrets',
-        body: 'Point Klui at Postgres and give it a signing secret. That is the whole configuration.',
+        body: 'Point Klui at PostgreSQL and give it a signing secret.',
         code: 'DATABASE_URL=postgres://klui:secret@db:5432/klui\nPAYLOAD_SECRET=<openssl rand -hex 32>',
       },
       {
-        title: 'Start it',
-        body: 'Compose builds the image, applies migrations and starts the server.',
+        title: 'Start the containers',
+        body: 'Compose builds the image, applies migrations, and starts the server.',
         code: 'docker compose up -d\nopen http://localhost:3000',
       },
     ],
   },
   {
     blockType: 'featureGrid',
-    eyebrow: 'What you get',
-    heading: 'The same product, without the middle layer.',
-    lead: 'Self-hosting is not a reduced edition. It is the build the cloud runs, pointed at your infrastructure.',
+    heading: 'Full parity with Klui Cloud',
+    lead: 'Self-hosting runs the same codebase as app.klui.fr, with zero locked features or per-seat licensing.',
     items: [
       {
         icon: 'board',
-        title: 'The full board',
-        body: 'Every feature on the hosted version ships in the image. No self-hosted licence tier and no feature flags to request.',
+        title: 'Complete board features',
+        body: 'Every board view, checklist, and import tool ships in the open-source container image.',
       },
       {
         icon: 'lock',
         title: 'Your retention policy',
-        body: 'Backups, archives and deletion are decisions you make in your own database, not a policy you accept.',
+        body: 'Backups, retention schedules, and deletions stay inside your own PostgreSQL database.',
       },
       {
         icon: 'bolt',
         title: 'Upgrades on your schedule',
-        body: 'Pin a minor version and upgrade when it suits the team. Migrations run forward and are documented.',
-      },
-      {
-        icon: 'card',
-        title: 'Admin panel included',
-        body: 'Payload gives you a real admin for users, media and content. No custom back office to build.',
+        body: 'Pin a release tag and upgrade when it fits your maintenance window.',
       },
       {
         icon: 'api',
-        title: 'Your own integrations',
-        body: 'Point webhooks and scripts at your domain. REST and GraphQL are available on every resource.',
-      },
-      {
-        icon: 'search',
-        title: 'Search, without a vendor',
-        body: 'Postgres full-text search keeps card lookup inside your database. No search service to pay for.',
+        title: 'REST and GraphQL API',
+        body: 'Automate board provisioning or connect internal scripts across every resource.',
       },
     ],
   },
   {
     blockType: 'faq',
-    eyebrow: 'Self-hosting',
-    heading: 'Before you put it on a server.',
-    lead: 'The answers that decide whether Klui fits your infrastructure.',
+    heading: 'Deployment questions',
+    lead: 'Hardware sizing, upgrades, and authentication details for self-hosted instances.',
     items: [
       {
         question: 'How big a server do I need?',
         answer:
-          'One vCPU and 1 GB of RAM runs a small team comfortably. Postgres and the app fit on the same host. Move the database out when you outgrow it; nothing else changes.',
+          'One vCPU and 1 GB of RAM runs a small team comfortably. PostgreSQL and the app fit on the same host, and you can separate the database later without code changes.',
       },
       {
         question: 'Does it work without Docker?',
         answer:
-          'Yes. Build the Next.js app, run the Payload migrations and start it with Node 24. The documentation covers the plain Node path.',
+          'Yes. Build the Next.js app, run the database migrations, and start it with Node 24. The documentation covers plain Node deployments.',
       },
       {
-        question: 'Can I put it behind my SSO?',
+        question: 'Can I put it behind OIDC or SSO?',
         answer:
-          'OIDC is configured with environment variables. If your provider speaks OIDC, it can sit in front of Klui without a code change.',
+          'Yes. OIDC providers are configured via environment variables and work alongside standard email sign-in.',
       },
       {
-        question: 'How do upgrades work?',
+        question: 'How do upgrades and backups work?',
         answer:
-          'Pull the new tag, rebuild, and start. The container applies Payload migrations before it serves traffic. Downgrades need a database restore, so keep a backup first.',
-      },
-      {
-        question: 'Where do attachments live?',
-        answer:
-          'A mounted volume by default, or any S3-compatible bucket. The database stores metadata and access, never the file body.',
-      },
-      {
-        question: 'Do I lose the hosted features?',
-        answer:
-          'No. The image is the same build. What you take on yourself is operations: backups, TLS, monitoring and on-call.',
+          'Dump PostgreSQL before upgrading, pull the new tag, and restart. Forward migrations run automatically before the container accepts traffic.',
       },
     ],
   },
   {
     blockType: 'cta',
-    eyebrow: 'Deploy',
-    heading: 'Ship it on your own terms.',
-    body: 'Read the install guide, bring a Postgres connection string, and put the board behind your own domain this afternoon.',
+    heading: 'Deploy Klui on your infrastructure',
+    body: 'Follow the installation guide in the docs or open Klui Cloud if you prefer a managed workspace.',
     actions: [
       { label: 'Read the install guide', href: '/docs', style: 'primary' },
-      { label: 'View source', href: 'https://github.com/klui/klui', style: 'ghost' },
+      { label: 'Open Klui Cloud', href: 'https://app.klui.fr', style: 'ghost' },
     ],
     note: 'AGPL-3.0 · No telemetry',
   },
@@ -440,15 +349,15 @@ export async function seed(payload: Payload) {
       payload.findGlobal({ slug: 'site-settings' }),
     ])
 
-    if (!settings?.cloudUrl) {
+    if (!settings?.githubUrl || !settings?.nav?.length) {
       await payload.updateGlobal({
         slug: 'site-settings',
         data: {
           siteName: 'Klui',
           tagline:
-            'An open-source, self-hosted kanban board for teams that want to keep their work.',
-          cloudUrl: 'https://app.klui.dev',
-          cloudLabel: 'Open cloud',
+            'A shared kanban board for everyday teams on Klui Cloud or self-hosted servers.',
+          cloudUrl: 'https://app.klui.fr',
+          cloudLabel: 'Open Klui Cloud',
           githubUrl: 'https://github.com/klui/klui',
           docsUrl: '/docs',
           blog: {
@@ -463,13 +372,13 @@ export async function seed(payload: Payload) {
             { label: 'GitHub', href: 'https://github.com/klui/klui' },
           ],
           footer: {
-            tagline: 'A kanban board you can run, read and leave with.',
+            tagline: 'A kanban board you can run in the cloud or on your own server.',
             columns: [
               {
                 title: 'Product',
                 links: [
+                  { label: 'Klui Cloud', href: 'https://app.klui.fr' },
                   { label: 'Self-hosting', href: '/selfhosted' },
-                  { label: 'Klui cloud', href: 'https://app.klui.dev' },
                   { label: 'Blog', href: '/blog' },
                 ],
               },
@@ -492,12 +401,12 @@ export async function seed(payload: Payload) {
                 ],
               },
             ],
-            note: 'Klui is open source under the AGPL-3.0. Built and maintained in the open.',
+            note: 'Klui is open source under the AGPL-3.0. Hosted at klui.fr.',
           },
           seo: {
-            title: 'Klui — the open-source, self-hosted kanban board',
+            title: 'Klui — Kanban boards for teams, cloud or self-hosted',
             description:
-              'Klui is a fast, open-source kanban board you can self-host with Docker and Postgres. The board you know, on a server you own.',
+              'Organize projects, checklists, and team tasks in one shared kanban board. Start on Klui Cloud at app.klui.fr or self-host on your own server.',
           },
         },
       })
@@ -511,9 +420,9 @@ export async function seed(payload: Payload) {
           slug: 'home',
           layout: homeLayout as never,
           seo: {
-            title: 'Klui — the open-source, self-hosted kanban board',
+            title: 'Klui — Kanban boards for teams on Klui Cloud',
             description:
-              'A fast, open-source kanban board you can run on your own server. Docker, Postgres and no per-seat pricing.',
+              'Organize projects, checklists, and team tasks in one shared kanban board. Start in your browser at app.klui.fr.',
           },
         },
       })
@@ -524,9 +433,9 @@ export async function seed(payload: Payload) {
           slug: 'selfhosted',
           layout: selfHostedLayout as never,
           seo: {
-            title: 'Self-host Klui — open-source kanban on your own server',
+            title: 'Self-host Klui — Open-source kanban on your own server',
             description:
-              'Deploy Klui with Docker and Postgres. One container, one database, no per-seat billing. The full board, on infrastructure you control.',
+              'Deploy Klui with Docker Compose and PostgreSQL. One container, one database, and full parity with Klui Cloud.',
           },
         },
       })

@@ -9,8 +9,16 @@ type Blocks = NonNullable<Page['layout']>
 export type HeroBlock = Extract<Blocks[number], { blockType: 'hero' }>
 export type ActionItem = NonNullable<HeroBlock['actions']>[number]
 
-export const isExternal = (href: string) =>
-  /^(https?:)?\/\//.test(href) || href.startsWith('mailto:')
+export const isExternal = (href?: string | null) =>
+  Boolean(href && (/^(https?:)?\/\//.test(href) || href.startsWith('mailto:')))
+
+export const opensInNewTab = (href?: string | null) =>
+  Boolean(
+    href &&
+      ((/^(https?:)?\/\//.test(href) && !href.startsWith('mailto:')) ||
+        href === '/docs' ||
+        href.startsWith('/docs/')),
+  )
 
 export function ArrowUpRight({ className = '' }: { className?: string }) {
   return (
@@ -67,11 +75,11 @@ export function FeatureIcon({ name }: { name?: string | null }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="22"
-      height="22"
+      width="18"
+      height="18"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.3"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -110,22 +118,36 @@ export function SmartLink({
   onClick,
   ...rest
 }: {
-  href: string
+  href?: string | null
   className?: string
   children: ReactNode
   onClick?: () => void
   'aria-label'?: string
 }) {
-  if (isExternal(href)) {
+  if (!href) {
+    return (
+      <span className={className} {...rest}>
+        {children}
+      </span>
+    )
+  }
+  if (opensInNewTab(href)) {
     return (
       <a
         href={href}
         className={className}
         onClick={onClick}
-        target={href.startsWith('mailto:') ? undefined : '_blank'}
-        rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
+        target="_blank"
+        rel="noopener noreferrer"
         {...rest}
       >
+        {children}
+      </a>
+    )
+  }
+  if (isExternal(href)) {
+    return (
+      <a href={href} className={className} onClick={onClick} {...rest}>
         {children}
       </a>
     )
@@ -145,10 +167,10 @@ export function CmsActions({ actions }: { actions?: ActionItem[] | null }) {
         <SmartLink
           key={`${action.label}-${action.href}`}
           href={action.href}
-          className={`pill ${action.style === 'ghost' ? 'pill-ghost' : 'pill-primary'}`}
+          className={`btn ${action.style === 'ghost' ? 'btn-secondary' : 'btn-primary'}`}
         >
           {action.label}
-          {isExternal(action.href) ? <ArrowUpRight /> : null}
+          {opensInNewTab(action.href) ? <ArrowUpRight /> : null}
         </SmartLink>
       ))}
     </div>
