@@ -11,7 +11,7 @@ type Seo = {
 export const siteUrl = (
   process.env.SITE_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
-  'http://localhost:3000'
+  'https://klui.fr'
 ).replace(/\/$/, '')
 
 export const absoluteUrl = (path = '/') => `${siteUrl}${path.startsWith('/') ? path : `/${path}`}`

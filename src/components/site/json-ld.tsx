@@ -34,7 +34,7 @@ export function siteJsonLd(settings: SiteSetting) {
         '@type': 'SoftwareApplication',
         name: 'Klui',
         applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Self-hosted (Docker, Node.js)',
+        operatingSystem: 'Web, Docker, Node.js',
         description: settings.tagline,
         url: siteUrl,
         license: 'https://www.gnu.org/licenses/agpl-3.0.html',

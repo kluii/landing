@@ -48,39 +48,31 @@ export const HeroBlock: Block = {
         {
           name: 'type',
           type: 'select',
-          defaultValue: 'board',
+          defaultValue: 'screenshot',
           options: [
-            { label: 'Board mock', value: 'board' },
+            { label: 'App screenshot', value: 'screenshot' },
             { label: 'Terminal', value: 'terminal' },
             { label: 'None', value: 'none' },
           ],
         },
         {
-          name: 'caption',
-          type: 'text',
-          label: 'Plate caption',
+          name: 'screenshot',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'App screenshot',
           admin: {
-            description: 'Printed on the parchment plate, in mono. For example localhost:3000.',
+            condition: (_, siblingData) => siblingData?.type === 'screenshot',
+            description:
+              'Upload a real screenshot of Klui. When empty, a clean placeholder slot is shown.',
           },
         },
         {
-          name: 'columns',
-          type: 'array',
-          label: 'Board columns',
-          maxRows: 4,
-          admin: { condition: (_, siblingData) => siblingData?.type === 'board' },
-          fields: [
-            { name: 'title', type: 'text', required: true },
-            {
-              name: 'cards',
-              type: 'array',
-              fields: [
-                { name: 'title', type: 'text', required: true },
-                { name: 'meta', type: 'text', label: 'Meta' },
-                { name: 'tag', type: 'text', label: 'Tag' },
-              ],
-            },
-          ],
+          name: 'caption',
+          type: 'text',
+          label: 'Caption',
+          admin: {
+            description: 'Optional quiet mono label below or beside the visual.',
+          },
         },
         {
           name: 'terminalLabel',
@@ -135,6 +127,18 @@ export const FeatureSplitBlock: Block = {
             { label: 'Terminal', value: 'terminal' },
             { label: 'Image', value: 'image' },
           ],
+        },
+        {
+          name: 'listHeadLeft',
+          type: 'text',
+          label: 'List left column header',
+          admin: { condition: (_, siblingData) => siblingData?.type === 'list' },
+        },
+        {
+          name: 'listHeadRight',
+          type: 'text',
+          label: 'List right column header',
+          admin: { condition: (_, siblingData) => siblingData?.type === 'list' },
         },
         {
           name: 'items',

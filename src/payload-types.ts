@@ -161,25 +161,15 @@ export interface Page {
             command?: string | null;
             note?: string | null;
             showcase?: {
-              type?: ('board' | 'terminal' | 'none') | null;
+              type?: ('screenshot' | 'terminal' | 'none') | null;
               /**
-               * Printed on the parchment plate, in mono. For example localhost:3000.
+               * Upload a real screenshot of Klui. When empty, a clean placeholder slot is shown.
+               */
+              screenshot?: (number | null) | Media;
+              /**
+               * Optional quiet mono label below or beside the visual.
                */
               caption?: string | null;
-              columns?:
-                | {
-                    title: string;
-                    cards?:
-                      | {
-                          title: string;
-                          meta?: string | null;
-                          tag?: string | null;
-                          id?: string | null;
-                        }[]
-                      | null;
-                    id?: string | null;
-                  }[]
-                | null;
               terminalLabel?: string | null;
               terminalCode?: string | null;
             };
@@ -203,6 +193,8 @@ export interface Page {
             };
             visual?: {
               type?: ('list' | 'terminal' | 'image') | null;
+              listHeadLeft?: string | null;
+              listHeadRight?: string | null;
               items?:
                 | {
                     label: string;
@@ -536,21 +528,8 @@ export interface PagesSelect<T extends boolean = true> {
                 | T
                 | {
                     type?: T;
+                    screenshot?: T;
                     caption?: T;
-                    columns?:
-                      | T
-                      | {
-                          title?: T;
-                          cards?:
-                            | T
-                            | {
-                                title?: T;
-                                meta?: T;
-                                tag?: T;
-                                id?: T;
-                              };
-                          id?: T;
-                        };
                     terminalLabel?: T;
                     terminalCode?: T;
                   };
@@ -579,6 +558,8 @@ export interface PagesSelect<T extends boolean = true> {
                 | T
                 | {
                     type?: T;
+                    listHeadLeft?: T;
+                    listHeadRight?: T;
                     items?:
                       | T
                       | {
@@ -804,7 +785,7 @@ export interface SiteSetting {
    */
   tagline: string;
   /**
-   * Where the primary "Open Klui cloud" button points.
+   * Where the primary "Open Klui Cloud" button points.
    */
   cloudUrl: string;
   cloudLabel: string;

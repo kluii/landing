@@ -32,14 +32,15 @@ export const SiteSettings: GlobalConfig = {
       type: 'text',
       required: true,
       label: 'Cloud app URL',
-      admin: { description: 'Where the primary "Open Klui cloud" button points.' },
+      defaultValue: 'https://app.klui.fr',
+      admin: { description: 'Where the primary "Open Klui Cloud" button points.' },
     },
     {
       name: 'cloudLabel',
       type: 'text',
       required: true,
       label: 'Cloud button label',
-      defaultValue: 'Open cloud',
+      defaultValue: 'Open Klui Cloud',
     },
     {
       name: 'githubUrl',

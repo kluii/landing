@@ -29,7 +29,7 @@ export default buildConfig({
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
-  serverURL: process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  serverURL: process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://klui.fr',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
