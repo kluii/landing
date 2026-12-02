@@ -77,6 +77,8 @@ function FeatureSplit({ block }: { block: Extract<Block, { blockType: 'featureSp
             <FeatureVisual
               visual={{
                 type: visual?.type === 'terminal' ? 'terminal' : 'list',
+                listHeadLeft: visual?.listHeadLeft,
+                listHeadRight: visual?.listHeadRight,
                 items: visual?.items,
                 terminalLabel: visual?.terminalLabel,
                 terminalCode: visual?.terminalCode,
@@ -167,15 +169,14 @@ function Cta({ block }: { block: Extract<Block, { blockType: 'cta' }> }) {
   return (
     <section className="section cta-section">
       <div className="wrap cta-inner">
-        <div>
+        <div className="cta-copy">
           {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
           <h2>{block.heading}</h2>
           {block.body ? <p className="body-copy">{block.body}</p> : null}
+        </div>
+        <div className="cta-actions">
           <CmsActions actions={block.actions} />
           {block.note ? <p className="cta-note">{block.note}</p> : null}
-        </div>
-        <div className="cta-mark" aria-hidden="true">
-          <span>K</span>
         </div>
       </div>
     </section>

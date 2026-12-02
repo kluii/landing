@@ -1,50 +1,57 @@
-import { FeatureIcon } from './ui'
+import Image from 'next/image'
+
+import type { Media } from '@/payload-types'
 import type { HeroBlock } from './ui'
 
 type Showcase = NonNullable<HeroBlock['showcase']>
 
-function Board({ columns }: { columns: NonNullable<Showcase['columns']> }) {
-  return (
-    <div className="board" aria-hidden="true">
-      <div className="board-bar">
-        <div className="board-title">
-          <span className="board-dot" />
-          Roadmap
-          <span className="board-count">Q4</span>
-        </div>
-        <div className="board-tabs">
-          <span className="is-active">Board</span>
-          <span>List</span>
-          <span>Timeline</span>
-        </div>
-        <div className="board-people">
-          <span className="avatar">WL</span>
-          <span className="avatar">AK</span>
-          <span className="avatar avatar-muted">+3</span>
-        </div>
-      </div>
+function ScreenshotSlot({
+  screenshot,
+}: {
+  screenshot?: number | Media | null
+}) {
+  const image =
+    screenshot && typeof screenshot === 'object' && screenshot.url ? (screenshot as Media) : null
 
-      <div className="board-columns">
-        {columns.map((column) => (
-          <div className="board-column" key={column.id ?? column.title}>
-            <div className="column-head">
-              <span>{column.title}</span>
-              <span className="column-count">{column.cards?.length ?? 0}</span>
-            </div>
-            <div className="column-cards">
-              {(column.cards ?? []).map((card) => (
-                <div className="board-card" key={card.id ?? card.title}>
-                  <p className="card-title">{card.title}</p>
-                  <div className="card-meta">
-                    {card.tag ? <span className="tag">{card.tag}</span> : null}
-                    {card.meta ? <span>{card.meta}</span> : null}
-                  </div>
-                </div>
-              ))}
-              <div className="column-add">+ Add card</div>
-            </div>
-          </div>
-        ))}
+  if (image && image.url) {
+    return (
+      <div className="screenshot-slot has-image">
+        <Image
+          src={image.url}
+          alt={image.alt || 'Klui application screenshot'}
+          width={image.width ?? 1600}
+          height={image.height ?? 1000}
+          sizes="(max-width: 1300px) 100vw, 1248px"
+          priority
+          className="screenshot-image"
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div
+      className="screenshot-slot is-placeholder"
+      role="img"
+      aria-label="Klui workspace screenshot placeholder"
+    >
+      <div className="screenshot-placeholder-inner">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="8.5" cy="9.5" r="1.5" />
+          <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18" />
+        </svg>
+        <span>Klui app screenshot</span>
       </div>
     </div>
   )
@@ -78,13 +85,14 @@ export function HeroShowcase({ showcase }: { showcase?: Showcase | null }) {
 
   return (
     <div className="wrap hero-showcase">
-      <div className={`plate plate-${showcase.type}`}>
-        {showcase.type === 'board' ? <Board columns={showcase.columns ?? []} /> : null}
-        {showcase.type === 'terminal' ? (
+      {showcase.type === 'screenshot' ? (
+        <ScreenshotSlot screenshot={showcase.screenshot} />
+      ) : null}
+      {showcase.type === 'terminal' ? (
+        <div className="terminal-frame">
           <Terminal label={showcase.terminalLabel} code={showcase.terminalCode} />
-        ) : null}
-        {showcase.caption ? <p className="plate-caption">{showcase.caption}</p> : null}
-      </div>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -95,6 +103,8 @@ export function FeatureVisual({
 }: {
   visual: {
     type?: 'list' | 'terminal' | 'image' | null
+    listHeadLeft?: string | null
+    listHeadRight?: string | null
     items?: { id?: string | null; label: string; meta?: string | null }[] | null
     terminalLabel?: string | null
     terminalCode?: string | null
@@ -109,19 +119,15 @@ export function FeatureVisual({
       {visual.type === 'list' ? (
         <div className="ledger">
           <div className="ledger-head">
-            <span>Action</span>
-            <span>Key</span>
+            <span>{visual.listHeadLeft || 'Item'}</span>
+            <span>{visual.listHeadRight || 'Detail'}</span>
           </div>
           {(visual.items ?? []).map((item) => (
             <div className="ledger-row" key={item.id ?? item.label}>
               <span>{item.label}</span>
-              <span className="ledger-key">{item.meta}</span>
+              {item.meta ? <span className="ledger-key">{item.meta}</span> : null}
             </div>
           ))}
-          <div className="ledger-foot">
-            <FeatureIcon name="bolt" />
-            <span>Every action has a key.</span>
-          </div>
         </div>
       ) : null}
 

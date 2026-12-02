@@ -8,12 +8,18 @@ export function Hero({ block }: { block: HeroBlock }) {
     <section className="hero" data-enter>
       <CursorGlow />
       <div className="wrap hero-inner">
-        {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-        <h1>{block.heading}</h1>
-        <p className="lead">{block.lead}</p>
-        <CmsActions actions={block.actions} />
-        <CommandBar command={block.command} />
-        {block.note ? <p className="hero-note">{block.note}</p> : null}
+        <div className="hero-head-grid">
+          <div className="hero-title-col">
+            {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
+            <h1>{block.heading}</h1>
+          </div>
+          <div className="hero-copy-col">
+            <p className="lead">{block.lead}</p>
+            <CmsActions actions={block.actions} />
+            <CommandBar command={block.command} />
+            {block.note ? <p className="hero-note">{block.note}</p> : null}
+          </div>
+        </div>
       </div>
       <HeroShowcase showcase={block.showcase} />
     </section>
