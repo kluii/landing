@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Marketing site', () => {
-  test('home renders the cloud hero, screenshot placeholder, and no docker copy', async ({
+  test('home renders the cloud hero, app screenshot, and no docker copy', async ({
     page,
   }) => {
     await page.goto('http://localhost:3000/')
@@ -12,7 +12,10 @@ test.describe('Marketing site', () => {
       'href',
       'https://app.klui.fr',
     )
-    await expect(page.locator('.hero-showcase .screenshot-slot')).toBeVisible()
+    const screenshot = page.locator('.hero-showcase .screenshot-slot.has-image img')
+    await expect(screenshot).toBeVisible()
+    await expect(screenshot).toHaveJSProperty('complete', true)
+    expect(await screenshot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
     await expect(page.locator('.plate')).toHaveCount(0)
     await expect(page.locator('main')).not.toContainText('docker')
     await expect(page.locator('main')).not.toContainText('Docker')

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import type { Media, Page } from '@/payload-types'
+import { mediaPath } from '@/lib/seo'
 import { Hero } from './hero'
 import { FeatureVisual } from './showcase'
 import { ArrowUpRight, CmsActions, FeatureIcon, SmartLink } from './ui'
@@ -29,7 +30,8 @@ function SectionHead({
 function FeatureSplit({ block }: { block: Extract<Block, { blockType: 'featureSplit' }> }) {
   const visual = block.visual
   const image = visual?.type === 'image' ? (visual.image as Media | number | null) : null
-  const showImage = image && typeof image === 'object' && image.url
+  const imageSrc = mediaPath(image)
+  const showImage = Boolean(image && typeof image === 'object' && imageSrc)
 
   return (
     <section className={`section split${block.reverse ? ' split-reverse' : ''}`}>
@@ -64,9 +66,9 @@ function FeatureSplit({ block }: { block: Extract<Block, { blockType: 'featureSp
         </div>
 
         <div className="split-visual">
-          {showImage ? (
+          {showImage && image && typeof image === 'object' && imageSrc ? (
             <Image
-              src={image.url as string}
+              src={imageSrc}
               alt={image.alt}
               width={image.width ?? 1200}
               height={image.height ?? 800}

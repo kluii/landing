@@ -7,7 +7,7 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Media } from '@/payload-types'
 import { getPost, getSiteSettings } from '@/lib/api'
 import { formatDate } from '@/lib/format'
-import { buildMetadata, mediaUrl } from '@/lib/seo'
+import { buildMetadata, mediaPath } from '@/lib/seo'
 import { articleJsonLd, JsonLd } from '@/components/site/json-ld'
 import { ArrowUpRight } from '@/components/site/ui'
 
@@ -36,7 +36,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
   const cover =
     post.coverImage && typeof post.coverImage === 'object' ? (post.coverImage as Media) : null
-  const coverSrc = mediaUrl(post.coverImage)
+  const coverSrc = mediaPath(post.coverImage)
 
   return (
     <main id="main" className="article">

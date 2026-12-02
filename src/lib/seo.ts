@@ -21,6 +21,18 @@ export function mediaUrl(image?: number | Media | null) {
   return image.url.startsWith('http') ? image.url : absoluteUrl(image.url)
 }
 
+export function mediaPath(image?: number | Media | null) {
+  if (!image || typeof image === 'number' || !image.url) return null
+  if (image.url.startsWith('/')) return image.url
+  try {
+    const parsed = new URL(image.url)
+    if (parsed.pathname.startsWith('/api/media/')) return `${parsed.pathname}${parsed.search}`
+  } catch {
+    return image.url
+  }
+  return image.url
+}
+
 type BuildMetadataArgs = {
   title: string
   description?: string | null

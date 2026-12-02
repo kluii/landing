@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import type { Media } from '@/payload-types'
+import { mediaPath } from '@/lib/seo'
 import type { HeroBlock } from './ui'
 
 type Showcase = NonNullable<HeroBlock['showcase']>
@@ -12,12 +13,13 @@ function ScreenshotSlot({
 }) {
   const image =
     screenshot && typeof screenshot === 'object' && screenshot.url ? (screenshot as Media) : null
+  const src = mediaPath(screenshot)
 
-  if (image && image.url) {
+  if (image && src) {
     return (
       <div className="screenshot-slot has-image">
         <Image
-          src={image.url}
+          src={src}
           alt={image.alt || 'Klui application screenshot'}
           width={image.width ?? 1600}
           height={image.height ?? 1000}

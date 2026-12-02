@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import type { Payload } from 'payload'
 
 type TextNode = {
@@ -341,6 +343,27 @@ const selfHostedPost = richText([
   ),
 ])
 
+async function ensureAppScreenshot(payload: Payload): Promise<number | null> {
+  const existing = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: 'klui-app-screenshot.png' } },
+    limit: 1,
+  })
+  if (existing.docs[0]) return existing.docs[0].id
+
+  const filePath = path.resolve(process.cwd(), 'public/brand/klui-app-screenshot.png')
+  if (!fs.existsSync(filePath)) return null
+
+  const uploaded = await payload.create({
+    collection: 'media',
+    data: {
+      alt: 'Klui kanban board workspace showing columns, cards, tags, and filters',
+    },
+    filePath,
+  })
+  return uploaded.id
+}
+
 export async function seed(payload: Payload) {
   try {
     const [pages, posts, settings] = await Promise.all([
@@ -413,12 +436,19 @@ export async function seed(payload: Payload) {
     }
 
     if (pages.totalDocs === 0) {
+      const screenshotId = await ensureAppScreenshot(payload)
+      const seededHomeLayout = homeLayout.map((block, index) =>
+        index === 0 && screenshotId
+          ? { ...block, showcase: { ...block.showcase, screenshot: screenshotId } }
+          : block,
+      )
+
       await payload.create({
         collection: 'pages',
         data: {
           title: 'Home',
           slug: 'home',
-          layout: homeLayout as never,
+          layout: seededHomeLayout as never,
           seo: {
             title: 'Klui — Kanban boards for teams on Klui Cloud',
             description:
