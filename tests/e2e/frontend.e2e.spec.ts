@@ -1,21 +1,38 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Marketing site', () => {
-  test('home renders the hero and the cloud CTA', async ({ page }) => {
+  test('home renders the cloud hero, screenshot placeholder, and no docker copy', async ({
+    page,
+  }) => {
     await page.goto('http://localhost:3000/')
 
     await expect(page).toHaveTitle(/Klui/)
     await expect(page.locator('h1')).toContainText('kanban board')
-    await expect(page.locator('main .hero .pill-primary').first()).toHaveAttribute(
+    await expect(page.locator('main .hero .btn-primary').first()).toHaveAttribute(
       'href',
-      'https://app.klui.dev',
+      'https://app.klui.fr',
     )
+    await expect(page.locator('.hero-showcase .screenshot-slot')).toBeVisible()
+    await expect(page.locator('.plate')).toHaveCount(0)
+    await expect(page.locator('main')).not.toContainText('docker')
+    await expect(page.locator('main')).not.toContainText('Docker')
+  })
+
+  test('docs links open in a new tab', async ({ page }) => {
+    await page.goto('http://localhost:3000/')
+
+    const navDocs = page.locator('header .desktop-nav a[href="/docs"]')
+    await expect(navDocs).toHaveAttribute('target', '_blank')
+    await expect(navDocs).toHaveAttribute('rel', /noopener/)
+
+    const footerDocs = page.locator('footer a[href="/docs"]')
+    await expect(footerDocs).toHaveAttribute('target', '_blank')
   })
 
   test('self-hosted page renders its install steps', async ({ page }) => {
     await page.goto('http://localhost:3000/selfhosted')
 
-    await expect(page.locator('h1')).toContainText('Your server')
+    await expect(page.locator('h1')).toContainText('Self-host Klui')
     await expect(
       page.getByRole('heading', { name: 'From clone to board in three steps.' }),
     ).toBeVisible()

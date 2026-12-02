@@ -47,7 +47,7 @@ test.describe('Admin Panel', () => {
     await expect(page.getByText('Page sections')).toBeVisible()
     await expect(page.getByText('Hero', { exact: true }).first()).toBeVisible()
     await expect(page.locator('input[name="layout.0.heading"]')).toHaveValue(
-      'The kanban board you actually own.',
+      'A kanban board for everyday team work.',
     )
   })
 
@@ -57,6 +57,6 @@ test.describe('Admin Panel', () => {
 
     await page.goto('http://localhost:3000/admin/globals/site-settings')
     await expect(page.locator('input[name="siteName"]')).toHaveValue('Klui', { timeout: 15000 })
-    await expect(page.locator('input[name="cloudUrl"]')).toHaveValue('https://app.klui.dev')
+    await expect(page.locator('input[name="cloudUrl"]')).toHaveValue('https://app.klui.fr')
   })
 })
