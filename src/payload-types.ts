@@ -67,8 +67,10 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    pages: Page;
+    posts: Post;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +78,10 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +91,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,6 +126,279 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Marketing pages. Add a page, then link to it from the site navigation.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Home is "home". Other pages use their path without a slash, for example "selfhosted".
+   */
+  slug: string;
+  layout?:
+    | (
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            lead: string;
+            actions?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/selfhosted) or full URL (https://…).
+                   */
+                  href: string;
+                  style?: ('primary' | 'ghost') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Optional one-line install command shown under the buttons.
+             */
+            command?: string | null;
+            note?: string | null;
+            showcase?: {
+              type?: ('board' | 'terminal' | 'none') | null;
+              /**
+               * Printed on the parchment plate, in mono. For example localhost:3000.
+               */
+              caption?: string | null;
+              columns?:
+                | {
+                    title: string;
+                    cards?:
+                      | {
+                          title: string;
+                          meta?: string | null;
+                          tag?: string | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              terminalLabel?: string | null;
+              terminalCode?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            body: string;
+            bullets?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            action?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            visual?: {
+              type?: ('list' | 'terminal' | 'image') | null;
+              items?:
+                | {
+                    label: string;
+                    meta?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              terminalLabel?: string | null;
+              terminalCode?: string | null;
+              image?: (number | null) | Media;
+            };
+            reverse?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featureSplit';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            lead?: string | null;
+            items?:
+              | {
+                  title: string;
+                  body: string;
+                  icon?: ('board' | 'card' | 'bolt' | 'lock' | 'search' | 'api') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featureGrid';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            lead?: string | null;
+            items?:
+              | {
+                  title: string;
+                  body: string;
+                  code?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            lead?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            eyebrow?: string | null;
+            heading: string;
+            body?: string | null;
+            actions?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/selfhosted) or full URL (https://…).
+                   */
+                  href: string;
+                  style?: ('primary' | 'ghost') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+      )[]
+    | null;
+  seo?: {
+    /**
+     * Falls back to the page title. Keep it under 60 characters.
+     */
+    title?: string | null;
+    /**
+     * Shown in search results and link previews. 150 to 160 characters works best.
+     */
+    description?: string | null;
+    /**
+     * Optional 1200 x 630 image. The site-wide image is used when empty.
+     */
+    image?: (number | null) | Media;
+    noIndex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Used in the URL: /blog/<slug>.
+   */
+  slug: string;
+  publishedAt: string;
+  excerpt: string;
+  coverImage?: (number | null) | Media;
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  seo?: {
+    /**
+     * Falls back to the page title. Keep it under 60 characters.
+     */
+    title?: string | null;
+    /**
+     * Shown in search results and link previews. 150 to 160 characters works best.
+     */
+    description?: string | null;
+    /**
+     * Optional 1200 x 630 image. The site-wide image is used when empty.
+     */
+    image?: (number | null) | Media;
+    noIndex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -145,25 +426,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -187,12 +449,20 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -238,6 +508,227 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              actions?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              command?: T;
+              note?: T;
+              showcase?:
+                | T
+                | {
+                    type?: T;
+                    caption?: T;
+                    columns?:
+                      | T
+                      | {
+                          title?: T;
+                          cards?:
+                            | T
+                            | {
+                                title?: T;
+                                meta?: T;
+                                tag?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    terminalLabel?: T;
+                    terminalCode?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        featureSplit?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              body?: T;
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              action?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              visual?:
+                | T
+                | {
+                    type?: T;
+                    items?:
+                      | T
+                      | {
+                          label?: T;
+                          meta?: T;
+                          id?: T;
+                        };
+                    terminalLabel?: T;
+                    terminalCode?: T;
+                    image?: T;
+                  };
+              reverse?: T;
+              id?: T;
+              blockName?: T;
+            };
+        featureGrid?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    body?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    body?: T;
+                    code?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              body?: T;
+              actions?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noIndex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  publishedAt?: T;
+  excerpt?: T;
+  coverImage?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  content?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noIndex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -258,24 +749,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +789,135 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Navigation, footer, external links and the default share card.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName: string;
+  /**
+   * One line used in the footer and as the default meta description.
+   */
+  tagline: string;
+  /**
+   * Where the primary "Open Klui cloud" button points.
+   */
+  cloudUrl: string;
+  cloudLabel: string;
+  githubUrl: string;
+  docsUrl: string;
+  blog: {
+    eyebrow?: string | null;
+    heading: string;
+    lead?: string | null;
+  };
+  nav?:
+    | {
+        label: string;
+        /**
+         * Internal path (/docs) or full URL (https://…).
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  footer?: {
+    tagline?: string | null;
+    columns?:
+      | {
+          title: string;
+          links?:
+            | {
+                label: string;
+                /**
+                 * Internal path (/docs) or full URL (https://…).
+                 */
+                href: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    note?: string | null;
+  };
+  seo?: {
+    /**
+     * Falls back to the page title. Keep it under 60 characters.
+     */
+    title?: string | null;
+    /**
+     * Shown in search results and link previews. 150 to 160 characters works best.
+     */
+    description?: string | null;
+    /**
+     * Optional 1200 x 630 image. The site-wide image is used when empty.
+     */
+    image?: (number | null) | Media;
+    noIndex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  cloudUrl?: T;
+  cloudLabel?: T;
+  githubUrl?: T;
+  docsUrl?: T;
+  blog?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  nav?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  footer?:
+    | T
+    | {
+        tagline?: T;
+        columns?:
+          | T
+          | {
+              title?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        note?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noIndex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
