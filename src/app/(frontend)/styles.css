@@ -1,18 +1,18 @@
 :root {
   color-scheme: dark;
-  --canvas: #141311;
-  --surface: #1b1a17;
-  --surface-2: #24221e;
+  --canvas: #0b0b0c;
+  --surface: #131315;
+  --surface-2: #1c1c1f;
   --border: rgba(242, 239, 233, 0.08);
   --border-strong: rgba(242, 239, 233, 0.15);
   --ink: #f2efe9;
   --ink-muted: #aca69b;
   --ink-subtle: #8c867b;
   --accent: #e07a3f;
-  --accent-ink: #141311;
+  --accent-ink: #0b0b0c;
   --primary: #f2efe9;
   --primary-hover: #fffdf8;
-  --primary-foreground: #141311;
+  --primary-foreground: #0b0b0c;
   --focus: #e07a3f;
   --selection: rgba(224, 122, 63, 0.24);
   --wrap: 1296px;
@@ -503,7 +503,7 @@ ul {
 .terminal {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background: #100f0e;
+  background: #080809;
   overflow: hidden;
 }
 
